@@ -3,57 +3,59 @@ title: "Dashboard, performance and usage"
 description: "What the Dashboard, Performance and Usage screens show."
 ---
 
+Three screens show how Gooclaim OS is doing for your organisation.
+
 ## Dashboard
 
-<Frame>
-  <img src="/images/portal-dashboard.webp" alt="The Dashboard: requests handled, handled automatically, needed a person, and the daily chart" />
-</Frame>
+- **Overview:** the last 30 days: requests handled, handled automatically, and needed a person.
+- **Needs attention:** complaints close to their deadline and erasure requests waiting.
+- **Operational mode:** see [Settings](/portal/organisation#operational-mode).
+- **Go-live status:** while you are being set up or tested.
 
-- **Overview, last 30 days:** requests handled, handled automatically, needed a person, and
-  workflows active, with a daily chart and the busiest workflows.
-- **Needs attention:** complaints approaching their deadline and data requests waiting to
-  be carried out.
-- **Operational mode:** Operational, Restricted or Suspended.
-- **Go-live status** while your organisation is being set up or tested. During testing,
-  your Tenant Admin confirms here that the test conversations looked right.
+A hospital sees its open tickets, its claim watch and its last data file instead.
 
 ## Performance
 
-Choose 7, 30 or 90 days to see requests handled, how many were handled automatically and how
-many needed a person, broken down by workflow with the average time.
+Choose 7, 30 or 90 days to see requests by workflow, how many were handled automatically, and
+how many needed a person.
 
 ### Document requests
 
-```mermaid
-flowchart LR
+```mermaid actions={false}
+flowchart TD
     A[Documents asked for] --> B[Member opens the secure link]
-    B --> C[Enters the one-time code]
+    B --> C[Confirms who they are]
     C --> D[Sends the files]
-    D --> E[Files are scanned and checked]
-    E --> F[Accepted]
-    E --> G[Held or refused]
+    D --> E{File accepted?}
+    E -- Yes --> F[With your team]
+    E -- No --> G[Member is asked again]
 ```
 
-When a claim waits on documents, members get a secure upload link. The funnel follows those
-requests — asked, opened, sent a file, completed — and shows where members stopped: never
-opened the link, could not pass the code, opened but sent nothing, still owe more files, or
-a file is being checked, held or refused. Filter by channel, and see the open requests.
+The funnel shows how many members reached each step, and where the others stopped. Filter by
+channel and open the requests still waiting.
 
-Files a member sends by email or WhatsApp instead of the link are not taken; the member is
+Members send files through the secure link only. A member who attaches a file to a message is
 sent the link.
 
 ## Usage
 
-<Frame>
-  <img src="/images/portal-usage.webp" alt="The Usage overview: claims handled, member conversations, Orion questions and the AI limit" />
-</Frame>
+Usage shows counts and percentages, never money. Choose the dates, a channel, and day, week or
+month.
 
-Usage shows counts and percentages, never money. Pick a date range, a channel, and day,
-week or month.
-
-- **Overview:** claims handled, answered without a person, member conversations and Orion
-  questions, and where your AI use went.
-- **Team** (administrators only): each person's Orion use. You can give each person a share
-  of the monthly AI limit, with a default for everyone; Orion pauses for a person when their
-  share is used, and starts again on the 1st.
+- **Overview:** claims handled, member conversations, Orion questions, and where your AI use
+  went.
+- **Team:** each person's Orion questions, and how much of their allowance is used. Only people who
+  manage your settings see this. Seats are given in
+  [Settings](/portal/organisation#ai-and-limits).
 - **AI limit:** how much of this month's limit is used, and where it is heading.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Working with Orion" icon="user-tie" href="/orion/coworker#your-monthly-allowance">
+    What a person sees when their allowance runs out.
+  </Card>
+  <Card title="Compliance" icon="scale-balanced" href="/portal/compliance">
+    The IRDAI turnaround report.
+  </Card>
+</CardGroup>

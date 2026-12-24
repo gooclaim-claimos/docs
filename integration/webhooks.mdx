@@ -1,0 +1,61 @@
+---
+title: "Webhooks"
+description: "Sending chosen Gooclaim OS events to your own system, and checking that each one came from us."
+---
+
+A webhook tells your system when something happens in Gooclaim OS. Set it up in Portal under
+**Settings → Webhooks**.
+
+```mermaid actions={false}
+sequenceDiagram
+    participant G as Gooclaim OS
+    participant Y as Your system
+    G->>Y: Signed event
+    Y->>Y: Check the signature
+    Y-->>G: 2xx, received
+    Note over G,Y: No 2xx? It is sent again
+```
+
+## Add a webhook
+
+1. Enter your `https://` address.
+2. Choose the events you want.
+3. Save, and copy the signing secret. It is shown once.
+4. Press **Send a test**.
+
+## What an event holds
+
+```json
+{"type": "…", "timestamp": "…", "data": {}}
+```
+
+What happened, when, and its reference. It never holds a member's personal details: use the reference
+to look the rest up.
+
+## Check the signature
+
+Events follow the [Standard Webhooks](https://www.standardwebhooks.com) format, with the headers
+`webhook-id`, `webhook-timestamp` and `webhook-signature`. Verify them with your signing secret before
+you trust an event, using one of the Standard Webhooks libraries.
+
+- Use `webhook-id` to ignore an event you already handled.
+- Answer with a `2xx` status quickly, and do slow work afterwards.
+
+## When something fails
+
+A failed delivery is tried again for some time. Portal lists each attempt and what your system
+answered. After too many failures the webhook is paused: fix your system, then send a test.
+
+You can make a new secret at any time. The old one keeps working for a while, so you can switch without
+losing events.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Integration overview" icon="plug" href="/integration/overview">
+    Everything your IT team can set up.
+  </Card>
+  <Card title="Alerts for your team" icon="bell" href="/portal/organisation#alerts">
+    Tell people instead of systems.
+  </Card>
+</CardGroup>

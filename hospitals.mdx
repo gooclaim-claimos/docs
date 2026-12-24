@@ -1,0 +1,83 @@
+---
+title: "For hospitals"
+description: "How Gooclaim OS helps a hospital's insurance desk: checking requests before they are sent, payer queries and cashless time limits."
+---
+
+Gooclaim OS works for your hospital's own insurance desk. It checks a pre-authorisation
+request before your team sends it, tells your team when the payer raises a query, and warns
+them before a cashless time limit is missed.
+
+<Note>
+  Gooclaim OS for hospitals is built and opening with founding pilots.
+  [Talk to us](https://www.gooclaim.com/hospitals/connect) and our team will reach out.
+</Note>
+
+## A cashless case, step by step
+
+```mermaid actions={false}
+flowchart TD
+    A[Prepare the request in Orion] --> B[Papers are checked]
+    B --> C[Your team sends it on the payer's portal]
+    C --> D[Query or decision arrives in your data]
+    D --> E[Your team is told and acts]
+    E --> F[Discharge and final bill are watched]
+```
+
+Your team sends the request on the payer's own portal. Orion does not send it, and the
+decision stays with the payer.
+
+## What your desk gets
+
+- **Requests.** Prepare a pre-authorisation before there is a claim, add its papers and see
+  what is missing. See [Requests](/orion/requests).
+- **Payer queries.** Each query appears on the claim in the payer's own words, with when it
+  was raised and when it is due.
+- **Claim watch.** Your team is warned before a cashless time limit is missed. See
+  [Settings](/portal/organisation#claim-rules).
+- **The claim room.** The case, its documents, the expected cost and the bill in one place.
+  See [The claim room](/orion/claim-room).
+
+## What you send
+
+Files from your hospital software, by SFTP or uploaded in Portal:
+
+| File | Needed | What it holds |
+|------|--------|---------------|
+| **Members** | Yes | One row per patient, with your own patient number |
+| **Claims** | Yes | One row per in-patient case, with your own case number and the payer |
+| **Claim queries** | No | Queries the payer raised |
+| **Claim bill lines** | No | The bill, line by line |
+| **Claim payments** and **deductions** | No | What the payer paid and cut |
+
+If a file does not have everything the claim watch can use, Portal tells you what it cannot
+warn you about. See [Files and SFTP](/integration/files).
+
+## Roles for a hospital
+
+| Role | For |
+|------|-----|
+| **Insurance Desk Coordinator** | Requests, approvals, payer queries and discharge papers |
+| **Billing Executive** | The final bill and deductions |
+| **Treating Doctor** | The medical side of their own patients' cases |
+| **Hospital Administrator** | An overview; changes nothing |
+
+Tenant Admin, DPO / Compliance, Integration Admin and Viewer work as they do for every
+organisation.
+
+## What is different from a TPA or an insurer
+
+- Gooclaim OS does not answer patients on a hospital's behalf. Portal therefore
+  leaves out what is only for answering members, such as templates, member channels, complaints and the
+  NL-48 report.
+- Orion speaks from your side of the claim: the payer decides, your team asks and answers.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Requests" icon="file-signature" href="/orion/requests">
+    Prepare and check a pre-authorisation.
+  </Card>
+  <Card title="Files and SFTP" icon="folder-open" href="/integration/files">
+    What each file needs.
+  </Card>
+</CardGroup>

@@ -3,26 +3,40 @@ title: "Integration overview"
 description: "For your IT team: how your claims and member data reach Gooclaim OS, and what you set up."
 ---
 
-Gooclaim OS does not ask you to call an API of ours. **It reads your data where it already
-is.** Your IT team sets up one or more of these:
+**Gooclaim OS reads your data where it already is.** Your IT team sets up one or more of these.
 
-| What | How Gooclaim OS gets it | Page |
-|------|-------------------------|------|
-| **Claims, live** | Asks your claims system's API for one claim, by its number, when a member asks | [Your claims API](/integration/claims-api) |
-| **Claims, members, claim documents and deductions, as files** | Picks up files from your SFTP server every hour, or you upload them in Portal | [Files and SFTP](/integration/files) |
-| **Documents members send** | Accepted documents can be placed in a folder on your SFTP server | [Documents back to you](/integration/documents) |
-| **Email and WhatsApp** | Set up in Portal | [Channels](/portal/channels) |
-| **Alerts for your team** | Microsoft Teams, Slack or email, set up in Portal | [Channels](/portal/channels#alerts-for-your-team) |
+```mermaid actions={false}
+flowchart TD
+    A[Your claims API] --> G[Gooclaim OS]
+    B[Your files] --> G
+    G --> D[Documents]
+    G --> E[Events]
+```
+
+| What | How it works | Page |
+|------|--------------|------|
+| **Claims, live** | A claim, or a member's claims, is read from your API when it is needed | [Your claims API](/integration/claims-api) |
+| **Claims and members, as files** | Collected from your SFTP server, or uploaded in Portal | [Files and SFTP](/integration/files) |
+| **Documents members send** | Placed in a folder on your SFTP server | [Documents back to you](/integration/documents) |
+| **Events** | Sent to an address you choose | [Webhooks](/integration/webhooks) |
+| **WhatsApp, email and phone** | Set up in Portal | [Channels](/portal/channels) |
 
 ## Principles
 
-- **Read-only.** Gooclaim OS never writes to your claims system. The only thing it ever
-  writes to your systems is a document a member sent, into an SFTP folder you choose.
-- **Your names stay yours.** Your field names and codes do not have to change. The Gooclaim
-  team builds a one-time **field mapping** from a sample of your data, and it is tested
-  before it is used.
-- **Nothing is guessed.** A record that does not fit the mapping — an unknown status code,
-  a missing required field, a date or amount that cannot be read — is stopped and reported,
-  never filled in.
-- **Credentials are protected.** Keys and passwords you give us are stored encrypted and
-  are never written to logs.
+- **Your claims system is only read.** The one thing Gooclaim OS writes to your side is a document a
+  member sent, into a folder you choose.
+- **Your names stay yours.** A field mapping translates your field names and codes. We build and test
+  it with you.
+- **Nothing is guessed.** A record that does not fit the mapping is stopped and reported.
+- **Your credentials are protected.** They are stored encrypted and never shown again.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Data connections" icon="database" href="/portal/data-connections">
+    The same set-up, in Portal.
+  </Card>
+  <Card title="Security and privacy" icon="shield" href="/security">
+    What we commit to for your data.
+  </Card>
+</CardGroup>

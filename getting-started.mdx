@@ -3,76 +3,81 @@ title: "Getting started"
 description: "What has to be ready before your organisation goes live on Gooclaim OS, who does each step, and how testing and go-live work."
 ---
 
-```mermaid
-flowchart LR
-    A[Set up the four things] --> B[Testing with your own people]
-    B --> C[Your admin confirms in Portal]
-    C --> D[Gooclaim turns you live]
+Your organisation goes live in four stages. Your Portal dashboard shows where each step
+stands.
+
+```mermaid actions={false}
+flowchart TD
+    A[Set up] --> B[Test with your own people]
+    B --> C[Your administrator confirms]
+    C --> D[Go live]
 ```
 
-Your organisation goes live once four things are ready. Some steps are yours, done in
-**Portal**; the rest the Gooclaim team sets up for you. Your Portal dashboard shows where
-each one stands.
+<Note>
+  This page describes going live as a TPA or an insurer. A hospital does not answer members
+  through Gooclaim OS, so its set-up is shorter. See [For hospitals](/hospitals).
+</Note>
 
-## 1. Your team can sign in
+## Set up
 
-- The Gooclaim team invites your **first administrator**.
-- Your administrator invites the rest of the team in Portal and gives each person a role.
-- Anyone who handles member data or administers access signs in with a second factor (an
-  authenticator app).
-- If you prefer, your team can sign in with your own **Microsoft** or **Google** account.
+| Step | What you do | What we do with you |
+|------|-------------|---------------------|
+| **1. Your team** | Your first administrator invites the rest and gives each person a role | Invite your first administrator |
+| **2. Your members** | Send your member file, so members can be recognised | Set up the field mapping |
+| **3. Your channels** | Connect your WhatsApp number, or set up your email address | Switch on the channels you want |
+| **4. Your claims** | Connect your claims system, or send claim files | Set up the field mapping, workflows and templates |
 
-## 2. Members can be recognised
+### Your team
 
-Gooclaim OS recognises a member by the mobile number or email address on your records.
+- Your administrator invites people in Portal. See [Team and access](/portal/team-and-access).
+- Your team can sign in with your own **Microsoft** or **Google** accounts, if you prefer.
 
-- **You** send your member file — uploaded in Portal, or collected from your SFTP server.
-- **Gooclaim** sets up an encryption key for your organisation. Member details are stored
-  encrypted with it, and a member is looked up without their number or address ever being
-  stored readable.
+### Your members
 
-## 3. Members can reach you
+A member is recognised by the mobile number or email address on your records. Upload your
+member file in Portal, or let Gooclaim OS collect it from your SFTP server. See
+[Files and SFTP](/integration/files).
 
-Members write in on **WhatsApp** or **Email**. The Gooclaim team switches on the channels you
-want; then:
+### Your channels
 
-- **Email:** you choose the address replies come from (for example, an address on your own
-  domain), publish the DNS records Portal shows you, and press **Verify**.
-- **WhatsApp:** you connect your WhatsApp Business number in Portal.
+- **WhatsApp:** connect your WhatsApp Business number.
+- **Email:** choose the address your replies come from and verify it.
+- **Phone:** choose the voices and hours for calls.
 
-## 4. Claims can be answered
+See [Channels](/portal/channels) and [Phone calls](/portal/voice).
 
-- **Your claims data.** Gooclaim OS reads your claims from where they already are, in one of
-  three ways: your claims system's API, a file on your SFTP server, or claim files you upload
-  or we collect on a schedule. The Gooclaim team maps your field names to Gooclaim OS once,
-  and that mapping is checked before it is used.
-- **The questions it answers.** The Gooclaim team switches on the workflows you want: claim
-  status, pending documents, and why a claim was rejected or queried.
-- **Your wording.** Members only ever receive approved message templates. Your templates are
-  set up for you, and you can review them in Portal.
-- **Languages.** Replies go out in English, Hindi or Hinglish — the ones switched on for
-  your organisation. A member is answered in the language they wrote in when it is switched
-  on, and otherwise in your default language, which you choose in Portal.
-- **AI budget.** A monthly limit caps your organisation's AI use. Portal shows what you
-  have used.
+### Your claims
 
-## Testing
+- **Your claims data.** Gooclaim OS reads your claims through your API, from your SFTP server,
+  or from files you upload. See [Integration overview](/integration/overview).
+- **Your workflows.** Choose the questions Gooclaim OS answers, such as claim status, pending
+  documents, and why a claim was rejected or queried.
+- **Your wording and languages.** Review your templates in Portal and choose your default
+  language: English, Hindi or Hinglish.
+- **Your AI limit.** A monthly limit caps your organisation's AI use.
 
-Before anyone else can reach you, there is a testing period:
+## Test
 
-1. Only **test contacts** — a few of your own people, registered by the Gooclaim team — get
-   answers. They are answered with your real claim data, exactly as members will be.
-2. Each channel and each language you have switched on needs at least one completed test
-   conversation.
-3. Your administrator confirms in Portal that the test conversations looked right.
+During testing only **test contacts** get answers: a few of your own people, registered with
+us. They see what members will see.
 
-## Going live
+1. Complete at least one test conversation on each channel and in each language you use.
+2. Check the answers against your records.
+3. Your administrator confirms in Portal that they looked right.
 
-The Gooclaim team turns your organisation live once the four steps are ready, the test
-conversations are complete and your administrator has confirmed them. From then on, any
-member on your records can write in. Every go-live is recorded: who pressed it, when, and
-what was checked.
+## Go live
 
-<Card title="Glossary" icon="book" href="/glossary">
-  The words used across Gooclaim OS and this site.
-</Card>
+When set-up is ready, the tests are complete and your administrator has confirmed them, we
+switch your organisation live with you. From then on, any member on your records can reach
+you.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Portal overview" icon="building" href="/portal/overview">
+    Signing in and finding your way around.
+  </Card>
+  <Card title="Integration overview" icon="plug" href="/integration/overview">
+    For your IT team: what to connect.
+  </Card>
+</CardGroup>

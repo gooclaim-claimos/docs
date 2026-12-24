@@ -1,44 +1,105 @@
 ---
-title: "Organisation, notifications and your account"
-description: "Your organisation's profile, logo and default language; notifications; and your own account settings."
+title: "Settings and your account"
+description: "Your organisation's profile, AI limits, claim rules, data retention, alerts, webhooks, and your own account."
 ---
 
-## Organisation
+Open **Settings** at the bottom of the menu. You see the sections your permissions allow.
 
-Under **Organisation → Organisation**:
+| Section | What is in it |
+|---------|---------------|
+| **General** | Your logo, details, default language, channels and workflows |
+| **Members & roles** | See [Team and access](/portal/team-and-access) |
+| **AI & limits** | Orion seats, and each member's daily AI share |
+| **Claim rules** | Claim watch, claim contacts and cashless messages |
+| **Data retention** | How long claims and documents are kept, and legal hold |
+| **Alerts** | Where your team is told when something needs them |
+| **Webhooks** | Events sent to your own system |
+| **Security** | See [Team and access](/portal/team-and-access#single-sign-on) |
 
-- **Tenant profile:** upload your logo (PNG or JPG, at least 128 px on the long side, up to
-  512 KB), see your organisation's identity and licence details, and choose **your default
-  language** for replies.
-- **Channels** and **Workflows:** which are switched on for you. To change them, contact
-  your Gooclaim onboarding team.
-- **Operational mode:** Operational, Restricted or Suspended.
+## General
 
-## Notifications
+Upload your logo (PNG or JPG) and choose the **default language** for replies. To change your
+channels or workflows, ask your Gooclaim contact.
 
-The bell opens your notifications. Filter by unread, action needed, system or compliance;
-mark them read, or open the item they point to. **Notification settings** turns each
-category on or off in Portal.
+### Operational mode
+
+| Mode | What it means |
+|------|---------------|
+| **Operational** | Everything works as usual |
+| **Restricted** | Members get a holding reply while something is checked |
+| **Suspended** | Automatic messages are stopped |
+
+## AI and limits
+
+- **Orion seats.** Choose who can use Orion. Each seat has its own monthly allowance, and then uses your
+  organisation's shared pool. You can limit how much of the pool each person uses.
+- **Each member's daily AI share.** Set how much of your organisation's AI use one member may take in a
+  day. A member who reaches it is told your team will be in touch, and your team gets one ticket that
+  day.
+
+See what has been used under [Usage](/portal/reports-and-usage#usage).
+
+## Claim rules
+
+```mermaid actions={false}
+flowchart TD
+    A[Cashless claim in your data] --> B[Claim watch follows its time limits]
+    B --> C{Close to a limit?}
+    C -- Yes --> D[Your team is warned]
+    C -- No --> B
+```
+
+- **Claim watch** warns your team before a cashless time limit is missed. Choose how early, and
+  whether the warning also goes to your alert channels.
+- **Claim contacts** tell members where to track a claim and where to complain. A TPA or an
+  insurer fills these in before cashless messages are sent.
+- **Cashless messages:** choose whether Gooclaim OS tells members about a cashless decision, or
+  you tell them yourselves.
+
+## Data retention
+
+Choose how many years claims and their documents are kept: at least 10. An open claim is never
+removed. **Legal hold** stops removal until you release it, and needs a reason.
+
+## Alerts
+
+Alerts go to your own staff, not to members. The Portal inbox (the bell) always has them.
+
+1. Choose a channel: **Microsoft Teams**, **Slack** or **Email**.
+2. Save it and press **Send test**.
+3. Switch each kind of alert on or off, and add extra destinations.
+
+## Webhooks
+
+Send chosen events to your own system as they happen. See [Webhooks](/integration/webhooks).
 
 ## Your account
 
-Open your name in the top bar for **User settings**:
+Open your name in the top bar:
 
-- **Profile:** your first and last name. Your email address can only be changed by your
-  administrator.
-- **Security:** change your password; doing so signs you out on every other device.
-- **Two-factor:** set up your authenticator app, make new recovery codes, or turn it off
-  (with your password and a current code).
-- **Active sessions:** see where you are signed in, and sign out any device, or all others.
+- **Profile:** your name. Your administrator changes your email address.
+- **Security:** change your password. This signs you out on other devices.
+- **Two-factor:** your two-step verification. Set up your authenticator app or make new recovery codes.
+- **Appearance:** the theme.
+- **Active sessions:** see where you are signed in, and sign out any device.
 
 ## Help & support
 
-**Help & support** lists how to reach Gooclaim:
-
 | For | Email |
 |-----|-------|
-| General support | support@gooclaim.com |
-| Complaints and privacy | grievance@gooclaim.com |
-| Security | security@gooclaim.com |
+| General support | [support@gooclaim.com](mailto:support@gooclaim.com) |
+| Complaints and privacy | [grievance@gooclaim.com](mailto:grievance@gooclaim.com) |
+| Security | [security@gooclaim.com](mailto:security@gooclaim.com) |
 
-Include your organisation, any claim reference and a screenshot.
+Include your organisation and any claim reference. Do not send member documents by email.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Team and access" icon="users" href="/portal/team-and-access">
+    People, roles and single sign-on.
+  </Card>
+  <Card title="Tickets" icon="ticket" href="/portal/tickets">
+    What needs a person on your team.
+  </Card>
+</CardGroup>

@@ -1,73 +1,73 @@
 ---
 title: "Compliance"
-description: "Complaints, data erasure, consent records, the IRDAI turnaround report, blocked members, the audit log and document retention."
+description: "Complaints, erasure requests, consent records, the IRDAI turnaround report, blocked members and the audit log."
 ---
 
 Open **Compliance**. Each tab needs its own permission.
 
 ## Grievance inbox
 
-Member complaints arrive here with their deadline: claim complaints within **14 days**
-(IRDAI) and personal-data complaints within **90 days** (DPDP).
+Member complaints arrive here with their deadline: **14 days** for a claim complaint (IRDAI) and
+**90 days** for a personal-data complaint (DPDP).
 
-- **Escalate** with a reason. The clock keeps running.
-- **Resolve** with an outcome — Upheld, Partly upheld or Not upheld — and a note. If the
-  complaint is not fully upheld, cite the policy clause.
+- **Escalate** with a reason. The deadline does not move.
+- **Resolve** as Upheld, Partly upheld or Not upheld, with a note. If it is not fully upheld,
+  cite the policy clause. The member can come back if it is not solved.
 
-Your note is sent to the member word for word, with the route to the Insurance Ombudsman.
-Do not put names or health details in it.
+<Warning>
+  Your note goes to the member word for word, with how to reach the Insurance Ombudsman. Do not put
+  names or health details in it. If the complaint did not come through one of your channels, tell the
+  member yourself.
+</Warning>
 
 ## Data erasure requests
 
-A member can ask for their data to be erased:
-
-```mermaid
-flowchart LR
-    A[Erasure request] --> B{DPO decides}
-    B -- Reject --> R[Closed, with the reason]
-    B -- Approve --> C[A different person erases it]
-    C --> D[Member is told their data was erased]
+```mermaid actions={false}
+flowchart TD
+    A[Member asks] --> B{DPO decides}
+    B -- Reject --> C[Closed with a reason]
+    B -- Approve --> D[A second person erases]
+    D --> E[Member is told]
 ```
 
-1. Your Data Protection Officer **approves** or **rejects** the request, with a reason.
-   Approving deletes nothing yet.
-2. A different person then **erases** it, after typing the request number. This cannot be
-   undone.
+1. Your DPO opens the request and sees the person's contacts. A contact that may belong to
+   someone else, such as a family's shared phone, is kept unless your DPO ticks it.
+2. Your DPO **approves** or **rejects** with a reason. Approving deletes nothing yet.
+3. A second person carries out the erasure. This cannot be undone.
 
-Records the law requires you to keep are kept. The member is told when their data has been
-erased.
+Records the law requires you to keep, and anything on legal hold, are kept.
 
 ## Consent records
 
-The register of members' consent: when it was given, on which channel, its status and the
-notice version. **Withdraw consent** records a withdrawal a member asked for by email,
-phone or complaint; an email address and a phone number are two contacts, so give both to
-withdraw both.
+Who gave consent, when, on which channel, and its status.
 
-## IRDAI NL-48 (turnaround)
+If a member asks you to stop by email, by phone or in a complaint, use **Withdraw consent**. One contact is
+enough: the withdrawal applies to the person, on every channel.
 
-<Frame>
-  <img src="/images/portal-compliance.webp" alt="The IRDAI NL-48 report for a quarter: claims received, decided, settled and pending, by turnaround time" />
-</Frame>
+## IRDAI NL-48
 
-Pick a quarter and **Download CSV**. After the quarter ends, **File this quarter** freezes
-the report as your kept copy; a quarter is filed once. Filing keeps a copy for you — it does
-not send anything to IRDAI.
+The turnaround report for a quarter or a financial year. **Download CSV**, or press **File this report**
+once the period has ended to keep a fixed copy. Each report is filed once. Filing keeps a copy for you;
+it sends nothing to IRDAI.
 
 ## Blocked members
 
-A sender who asks about claim or policy numbers that do not exist — 3 in an hour, or 5 in a
-week — is blocked, and nothing more is done for them. **Unblock** with a reason, which is
-kept in the audit log.
+Members blocked after unusual activity are listed here. **Unblock** with a reason if it was a mistake.
 
 ## Audit log
 
-Every automated decision Gooclaim OS makes for your organisation. Search and filter by date,
-event type, actor, result and category, and open any event for its detail. **Download CSV**
-exports everything in the range (the screen shows up to 1,000 events).
+The **Audit log** has its own place in the menu. Search by date, type, person, result and
+category, open any line for its detail, and download the range as CSV.
 
-## Claim document retention
+If someone from Gooclaim reads your audit log, that is recorded in it and your team is notified.
 
-Under **Organisation → Organisation → Tenant profile → Claim documents**, set how many years
-claim documents are kept, counted from a claim's last upload. **Legal hold** stops all
-erasure; turning it on or off needs a reason. Only your own staff ever see these documents.
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Data retention" icon="database" href="/portal/organisation#data-retention">
+    How long claims and documents are kept.
+  </Card>
+  <Card title="Security and privacy" icon="shield" href="/security">
+    What we commit to for your data.
+  </Card>
+</CardGroup>

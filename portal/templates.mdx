@@ -1,26 +1,41 @@
 ---
 title: "Templates"
-description: "The approved wording members receive, and submitting it to the channel authorities."
+description: "The approved wording members receive on WhatsApp and email, and getting WhatsApp's approval."
 ---
 
-Members only ever receive approved message templates. Open **Templates**.
+WhatsApp messages and emails to your members use approved templates only. Open **Templates**.
+
+```mermaid actions={false}
+flowchart TD
+    A[Wording is approved] --> B{Channel?}
+    B -- Email --> C[Ready to send]
+    B -- WhatsApp --> D[Sent to Meta for approval]
+    D -- Approved --> C
+    D -- Refused --> E[Reason shown]
+```
 
 ## Registry
 
-The registry lists every template for your organisation, curated and approved by Gooclaim.
-Filter by category (Consent, Claim status, Document requests, Claim inquiries, Grievance,
-Other), channel and language. Open a template to see, for each channel and language,
-whether Gooclaim has approved it, whether the channel's authority has approved it, and
-whether it can be sent.
+Every template for your organisation. Filter by category, channel and language, and open one to
+see its wording and whether it can be sent in each channel and language.
 
 ## Submission tracker
 
-WhatsApp templates also need Meta's approval before they can be sent. In **Submission
-tracker**:
+WhatsApp templates also need Meta's approval:
 
-1. Tick the wordings to send (those not yet sent, refused, paused or switched off).
+1. Tick the wordings to send.
 2. Press **Submit**.
-3. Track each one: Under review, Refused, Paused, Switched off or Appeal open. A refusal
-   shows Meta's reason word for word.
+3. Follow each one. A refusal shows Meta's reason.
 
 <Tip>Start with a handful. Each refusal means a rewrite and another wait.</Tip>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Channels" icon="comments" href="/portal/channels">
+    Connect WhatsApp and email.
+  </Card>
+  <Card title="Dashboard, performance and usage" icon="chart-line" href="/portal/reports-and-usage">
+    See how requests are handled.
+  </Card>
+</CardGroup>

@@ -1,0 +1,73 @@
+---
+title: "Phone calls"
+description: "How the AI answers your members' calls, and how to set up voices, hours, recordings and reviews."
+---
+
+Gooclaim OS can answer your members' calls about their claims. Open **Interaction channels**
+and choose **Voice agents**.
+
+<Note>
+  Phone calls are switched on for each organisation. Ask your Gooclaim contact to turn them on
+  for yours.
+</Note>
+
+## What happens on a call
+
+```mermaid actions={false}
+flowchart TD
+    A[Member calls] --> B[Agrees to continue]
+    B --> C[Confirms who they are on a secure page]
+    C --> D[Asks about the claim]
+    D --> E{Can it be answered?}
+    E -- Yes --> F[The AI answers from your records]
+    E -- No --> G[Your team is told]
+```
+
+- The caller confirms who they are on a page we send to the **email address on your records**.
+  They are never asked to say a code aloud.
+- The AI speaks in its own words, in the caller's language. What it says about a claim is
+  checked against your records first.
+- The AI does not decide claims.
+
+## Setting it up
+
+| Section | What you choose |
+|---------|-----------------|
+| **Voice setup** | Your languages, the voice for each, and your organisation's name in the greeting |
+| **Words & names** | How names and terms should sound |
+| **Phone numbers** | The numbers your members call |
+| **Settings** | Helpline hours, handing over to a person, and recordings |
+| **Try the agent** | Make a test call from your browser |
+| **History** | What was changed, and when |
+
+### Handing over to a person
+
+When a person is needed, your team gets a ticket and the caller is told.
+
+### Recordings and transcripts
+
+- **Recording is off** until you turn it on. Each caller is then asked, and only recorded if
+  they say yes.
+- **Every call has a transcript.** Codes, phone numbers, account numbers and amounts are masked
+  before it is saved.
+- When a member's data is erased, their recordings and transcripts are erased too, except
+  those on legal hold.
+- **Helping us improve is your choice.** You can let us use masked transcripts of your calls to test and
+  improve the AI. It is off until you turn it on.
+
+## Watching the calls
+
+- **Overview** shows how calls are going.
+- **All calls** lists each call. Open one to read it turn by turn, or play its recording.
+- **Review** collects calls worth a second look.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Channels" icon="comments" href="/portal/channels">
+    WhatsApp, email and tests.
+  </Card>
+  <Card title="Tickets" icon="ticket" href="/portal/tickets">
+    What reaches your team after a call.
+  </Card>
+</CardGroup>

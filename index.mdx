@@ -1,13 +1,20 @@
 ---
 title: "Gooclaim OS"
-description: "Gooclaim OS is a Claim OS: it answers your members on their channel, checks every answer against your own records, and gives your claims team an AI coworker."
+description: "Gooclaim OS is a Claim OS for health insurance: it answers your members from your own claim records and gives your claims team an AI coworker."
 ---
 
 **Gooclaim OS is a Claim OS.** It connects to the systems where your claims already live,
-talks to your members on the channels they use, and puts an AI coworker next to your claims
-team — with every automated step recorded.
+answers your members on the channels they use, and puts an AI coworker next to your claims
+team. Every automated step is recorded.
 
-It is built for **TPAs and insurers**. Health insurance is the first sector it serves.
+## Who it is for
+
+| You are | What Gooclaim OS does for you |
+|---------|-------------------------------|
+| **A TPA or an insurer** | Answers members about their claims, collects missing documents, and helps your staff work each claim before its deadline |
+| **A hospital** | Helps your insurance desk check a pre-authorisation request before it goes to the payer, and warns your team before a cashless time limit is missed. See [For hospitals](/hospitals) |
+
+Health insurance is the first sector it serves.
 
 ## What your members get
 
@@ -16,71 +23,67 @@ It is built for **TPAs and insurers**. Health insurance is the first sector it s
     A member asks where their claim is and gets the answer from your claim record.
   </Card>
   <Card title="Pending documents" icon="file-arrow-up">
-    When a claim is waiting on documents, the member is told which ones and gets a secure
-    upload link. Files are scanned before anyone sees them.
+    The member is told which documents are still needed and gets a secure upload link.
   </Card>
   <Card title="Why a claim was rejected or queried" icon="circle-question">
     The reason your team recorded, explained in plain words.
   </Card>
   <Card title="Complaints" icon="comment-exclamation">
-    A member can raise a complaint, and it reaches your team as a tracked case.
+    A complaint reaches your team as a tracked case with its deadline.
   </Card>
 </CardGroup>
 
-Members write in on **WhatsApp** or **Email**. Replies go out in **English, Hindi or
-Hinglish**. A member who writes in another Indian language is told, in their own script,
-that help in that language is not available yet.
+Members reach you on **WhatsApp**, by **email** or by **phone**, on the channels switched on
+for your organisation. Messages go out in **English, Hindi or Hinglish**.
 
-## What happens when a member writes in
+## What happens when a member asks
 
-```mermaid
+```mermaid actions={false}
 flowchart TD
-    A[Member writes in on WhatsApp or Email] --> B{Consent given?}
-    B -- No --> C[Ask for consent]
-    B -- Yes --> D[Recognise the member from your records]
-    D --> E{Private detail needed?}
-    E -- Yes --> F[One-time code to the mobile on your records]
-    E -- No --> G[Read your claim record]
-    F --> G
-    G --> H[Fill an approved template]
-    H --> I{Matches your claim record?}
-    I -- Yes --> J[Reply sent]
-    I -- No --> K[Holding reply instead]
+    A[Member asks] --> B[Consent and identity]
+    B --> C[Your claim record is read]
+    C --> D[Answer is checked against it]
+    D -- Matches --> E[Member gets the answer]
+    D -- Does not match --> F[A person on your team takes over]
 ```
 
-## What keeps it safe
+## What you can rely on
 
-- **Consent first.** Before anything else, a member is asked for consent to process their
-  data, as the Digital Personal Data Protection Act requires. A member can withdraw it, and
-  can ask for their data to be erased.
-- **Identity before private details.** Before a private detail is shared, the member proves
-  they hold the mobile number on your records with a one-time code.
-- **Only approved wording.** Members receive your approved message templates, never free
-  text written by a model.
-- **Checked against your records.** Every reply is checked before it is sent: the facts in
-  it must match your claim record. A reply that cannot be verified is not sent; the member
-  gets a holding reply instead.
-- **Everything recorded.** Every automated decision goes into an audit trail your
-  compliance team can search and export.
+- **Consent first.** A member who contacts you is asked before we use their claim data, and can
+  withdraw at any time.
+- **Identity before private details.** A member is recognised from your records before any
+  claim detail is shared.
+- **Approved wording.** WhatsApp messages and emails use approved templates only. On a phone
+  call the AI speaks in its own words.
+- **Your records decide.** The facts in an answer are checked against your claim record
+  before the member gets them.
+- **People decide claims.** Gooclaim OS never approves, rejects or pays a claim.
 
 ## Two places to work
 
+```mermaid actions={false}
+flowchart TD
+    S[Your claims system and files] --> G[Gooclaim OS]
+    M[Your members] <--> G
+    G --> P[Portal: your administrators]
+    G --> O[Orion: your claims staff]
+```
+
 <CardGroup cols={2}>
   <Card title="Portal" icon="building" href="/portal/overview">
-    For your administrators: your team and access, channels, message templates, data
-    connections, reports, usage and compliance.
+    For your administrators: team, channels, data, templates, reports and compliance.
   </Card>
   <Card title="Orion" icon="user-tie" href="/orion/overview">
-    For your claims staff: an AI claims coworker that reads the claim, prepares the next
-    step with the evidence, and waits for a person to approve it.
+    For your claims staff: an AI claims coworker that prepares the next step and waits for a
+    person to approve it.
   </Card>
 </CardGroup>
 
-## Start here
+## Related
 
 <CardGroup cols={2}>
   <Card title="Getting started" icon="rocket" href="/getting-started">
-    What it takes for your organisation to go live, and who does each step.
+    What it takes for your organisation to go live.
   </Card>
   <Card title="Glossary" icon="book" href="/glossary">
     The words used across Gooclaim OS and this site.

@@ -1,10 +1,18 @@
 ---
 title: "Your claims API"
-description: "What Gooclaim OS asks your claims system for, the four ways it can sign in, and what the answer must contain."
+description: "What Gooclaim OS asks your claims system for, how it can sign in, and what the answer must contain."
 ---
 
-When a member asks about a claim, Gooclaim OS asks your claims system's API for that one
-claim.
+When a claim is needed, Gooclaim OS asks your claims system's API for that one claim. It can also ask
+for a member's claims, when the member gives no claim number.
+
+```mermaid actions={false}
+sequenceDiagram
+    participant G as Gooclaim OS
+    participant C as Your claims API
+    G->>C: GET one claim, by its number
+    C-->>G: The claim, or "claim_not_found"
+```
 
 ## The request
 
@@ -12,85 +20,110 @@ claim.
 GET {your base address}/claims/{claim number}
 ```
 
-- The claim number is one path segment, URL-encoded: a `/` or `?` in it cannot change the
-  request.
-- Your base address must be `https://`. An `http://` address is refused. Certificates are
-  checked as normal.
-- Redirects are not followed.
+- Your base address must be a public `https://` address with a valid certificate.
+- The claim number is URL-encoded. Redirects are not followed.
 
 ## Signing in
 
-You choose how Gooclaim OS signs in when you add the connector in Portal. Credentials are
-stored encrypted and are never shown again after you save them.
+Choose a method when you add the connector in Portal.
 
-| Method | What you give | What Gooclaim OS sends |
-|--------|---------------|------------------------|
-| **API key** | The key, and optionally a header name | The key in `X-API-Key`, or in the header you name. Naming `Authorization` sends `Bearer {key}`. |
-| **Basic** | A username and password | `Authorization: Basic …` (RFC 7617) |
-| **OAuth 2.0 client credentials** | Client ID, client secret, token URL, optional scopes | First asks your token URL for a token (client ID and secret sent as HTTP Basic, as RFC 6749 requires every token endpoint to accept), then sends `Authorization: Bearer {token}`. |
-| **Mutual TLS** | A client certificate and private key (PEM), and optionally your own CA certificate | The certificate during the TLS handshake. With a CA certificate given, only that CA is trusted for your server. |
-
-- **OAuth tokens** are reused until shortly before they expire, then a new one is requested.
-  If your API answers `401`, the token is dropped and the next call asks for a new one. The
-  token URL must also be `https://`.
-- **A changed secret** takes effect on the next call; a token obtained with the old secret is
-  never reused.
-- If the credentials are incomplete or the token URL gives no token, the call fails without
-  contacting your claims API, and the failure names the field, never its value.
+| Method | What you give | What is sent |
+|--------|---------------|--------------|
+| **API key** | The key, and optionally a header name | The key in `X-API-Key`, or in the header you name |
+| **Basic** | A username and password | HTTP Basic |
+| **OAuth 2.0 client credentials** | Client ID, client secret, token URL, optional scopes | A bearer token from your token URL |
+| **Mutual TLS** | A client certificate and private key (PEM), optionally your own CA certificate | The certificate |
 
 ## The answer
 
-| Your API answers | Gooclaim OS treats it as |
-|------------------|--------------------------|
+| Your API answers | What it means |
+|------------------|---------------|
 | `200` with a JSON object | The claim |
-| `404` | No such claim — the member is told it was not found |
+| `404` with the code `claim_not_found` | No such claim |
+| Any other `404` | Not taken as an answer: a person on your team handles it |
 | Anything else, or no answer within 10 seconds | Your system is unavailable |
 
-## When your system is unavailable
+Say clearly when you do not have a claim, so a wrong address is never mistaken for a missing claim:
 
-- There is no immediate retry. If you also share a claims file over SFTP, Gooclaim OS reads
-  the claim from there instead.
-- After 5 failures in a row, Gooclaim OS pauses calls to your API for 60 seconds, then tries
-  again.
-- A claim it has just read is kept for 5 minutes, so repeated questions do not call your
-  API each time. A "not found" is never kept.
+```json
+{"code": "claim_not_found", "detail": "No claim with this number."}
+```
+
+When your system is unavailable, no claim detail is given. You can also set up a claims file on SFTP as
+a backup for these times: ask your Gooclaim contact.
+
+## A member's claims (optional)
+
+When a member gives no claim number, Gooclaim OS can ask for their claims:
+
+```http
+POST {your base address}/claims/search
+
+{"member_id": "MBR-1029"}
+```
+
+```json
+{"claims": [], "next_cursor": null}
+```
+
+- This only reads. It is a `POST` so that the member ID stays out of the address.
+- Answer with every claim of that member and of nobody else, each in the same form as a single claim.
+- No claims: an empty list.
+- More than fit in one answer: give a `next_cursor`. It comes back as `cursor` in the next request, for
+  up to five pages. The whole answer has 5 seconds.
+- If you do not offer this, answer `404`, `405` or `501`. Members are then asked for their claim
+  number.
 
 ## What the answer must contain
 
-Your JSON can use your own field names and nesting; the field mapping translates them. What
-Gooclaim OS needs to find in it:
+Use your own field names and nesting: the field mapping translates them.
 
 | Field | Required | Notes |
 |-------|----------|-------|
 | Claim number | Yes | |
-| Status | Yes | Mapped to one of: APPROVED, REJECTED, PENDING, UNDER_REVIEW, NOT_FOUND |
-| Claim type | No | CASHLESS_PREAUTH, CASHLESS_DISCHARGE or REIMBURSEMENT |
-| Policy number, hospital | No | |
-| Amounts claimed and approved | No | In rupees (commas allowed) or paise |
+| Status | Yes | See [claim statuses](#claim-statuses) |
+| Member ID | Yes | Whose claim it is. A claim without it is not used |
+| Claim type | No | `CASHLESS_PREAUTH`, `CASHLESS_DISCHARGE` or `REIMBURSEMENT` |
+| Hospital, insurer, TPA | No | |
+| Amounts claimed and approved | No | In rupees or paise |
 | Admission and discharge dates | No | |
 | Submitted, received, decided and last-updated times | No | |
-| Rejection reason and query reason | No | A code and/or text |
-| Amount paid, date paid, payment reference | No | The reference is the UTR or cheque number. No date paid means not paid. |
-| Pre-authorisation reference, approved amount, valid-until date | No | |
-| Documents | No | A list; each with a document type and a state: REQUIRED, RECEIVED, VERIFIED or REJECTED |
-| Deductions | No | A list; each with your reason code, and optionally your wording and the amount. Your wording is shown to the member as you wrote it. |
+| Rejection and query reasons | No | A code, text or both |
+| Amount paid, date paid, payment reference | No | No date paid means not paid |
+| Pre-authorisation reference, amount and valid-until date | No | |
+| Cashless times | No | Needed for deadlines on cashless claims |
+| Documents | No | A list, each with a [document type](/integration/files#document-types) and a state |
+| Deductions | No | A list, each with a reason code, and optionally your wording and the amount |
 
-- Amounts are read in rupees (commas allowed) or paise, as set in the mapping.
-- Dates are read as `DD/MM/YYYY` or `YYYY-MM-DD` by default; other formats can be set in the
-  mapping.
-- Times are read as ISO 8601. A time without a timezone is taken in your timezone (India
-  time unless set otherwise).
-- Document types are matched to Gooclaim's catalogue (see
-  [document types](/integration/files#document-types)); any other name is kept as your own.
-- A value the mapping does not know is never guessed: the claim is not used, and the stop is
-  recorded for the Gooclaim team to fix the mapping.
-- **No deductions list is not the same as an empty one.** If your answer carries no
-  deductions, a member who asks why they were paid less is told a person will check. An
-  empty list means nothing was deducted.
+### Claim statuses
 
-## A claims file instead of an API
+| Status | Meaning |
+|--------|---------|
+| `PENDING` | Waiting for something |
+| `UNDER_REVIEW` | Being assessed |
+| `APPROVED` | Approved |
+| `REJECTED` | Rejected |
+| `CLOSED` | Ended with neither a payment nor a rejection, for example withdrawn by the member |
 
-If your claims sit in a file on your SFTP server rather than behind an API, Gooclaim OS can
-read the claim from that file (CSV, UTF-8, with a header row), matching the claim number
-exactly. The mapping then needs the claim number, status, submitted time and last-updated
-time.
+For a claim you do not have, answer `404` with `claim_not_found`: see [the answer](#the-answer).
+
+### Dates, times and lists
+
+- Dates are read as `DD/MM/YYYY` or `YYYY-MM-DD`, and times as ISO 8601. Other formats can be set in
+  the mapping.
+- A time without a timezone is taken in your organisation's timezone.
+- **No deductions list is not the same as an empty one.** An empty list means nothing was deducted.
+  With no list, a member who asks why they were paid less is told a person will check.
+- A value the mapping does not know is never guessed: the claim is not used until the mapping is
+  fixed.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Files and SFTP" icon="folder-open" href="/integration/files">
+    Send claims as files instead, or as well.
+  </Card>
+  <Card title="Data connections" icon="database" href="/portal/data-connections">
+    Add the connector in Portal.
+  </Card>
+</CardGroup>

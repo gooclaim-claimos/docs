@@ -1,0 +1,50 @@
+---
+title: "Requests"
+description: "For hospitals: prepare a pre-authorisation request, check its papers, record that it was sent, and join it to its claim."
+---
+
+**Requests** is where a hospital's insurance desk prepares a pre-authorisation before there is a
+claim.
+
+<Note>For hospitals only. See [For hospitals](/hospitals).</Note>
+
+```mermaid actions={false}
+flowchart TD
+    A[New request] --> B[Add the papers]
+    B --> C[Fix what is missing]
+    C --> D[Send it on the payer's portal]
+    D --> E[Say it was sent]
+    E --> F[Join it to the claim]
+```
+
+## Prepare a request
+
+1. Open **Requests** and start a new one: the patient's hospital ID, the insurer or TPA (or both), and
+   the expected admission if you know it.
+2. Add each paper as a PDF or a photo, and choose which document it is.
+3. Read **What to fix on the documents**. **Worth a look before sending** lists signals, not a hold:
+   sending is your decision.
+
+## Send it
+
+Send the request on the payer's own portal. Orion does not send it. Then come back, say it was sent,
+and add the payer's number if you have it.
+
+## Join it to its claim
+
+When the claim arrives in your data, choose it and confirm. The papers move to the claim. This cannot
+be undone, so check the claim number first.
+
+A request that will not go ahead can be closed, and opened again if things change. One that never
+becomes a claim is deleted with its papers one year after it ended.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="The claim room" icon="folder" href="/orion/claim-room">
+    Work the case once there is a claim.
+  </Card>
+  <Card title="For hospitals" icon="hospital" href="/hospitals">
+    What your desk gets, and what you send.
+  </Card>
+</CardGroup>

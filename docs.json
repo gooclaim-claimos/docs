@@ -22,6 +22,7 @@
             "pages": [
               "index",
               "getting-started",
+              "hospitals",
               "glossary"
             ]
           },
@@ -31,9 +32,11 @@
               "portal/overview",
               "portal/team-and-access",
               "portal/channels",
+              "portal/voice",
+              "portal/templates",
               "portal/data-connections",
               "portal/data-sources",
-              "portal/templates",
+              "portal/tickets",
               "portal/reports-and-usage",
               "portal/compliance",
               "portal/organisation"
@@ -44,7 +47,8 @@
             "pages": [
               "orion/overview",
               "orion/claim-room",
-              "orion/coworker"
+              "orion/coworker",
+              "orion/requests"
             ]
           },
           {
@@ -53,11 +57,12 @@
               "integration/overview",
               "integration/claims-api",
               "integration/files",
-              "integration/documents"
+              "integration/documents",
+              "integration/webhooks"
             ]
           },
           {
-            "group": "Security",
+            "group": "Security and privacy",
             "pages": [
               "security"
             ]

@@ -7,6 +7,15 @@ The public documentation site for Gooclaim OS, built with [Mintlify](https://min
   anyone to read.
 - Every statement on a page must be true of the product as it runs today.
 
+## How we write
+
+- **For customers:** what it does and how to use it. Keep internal detail out.
+- **One name for one thing.** Use the words in `glossary.mdx` and the labels on the screen.
+- **One pattern:** a sentence on what the page is for, a diagram where it helps, short sections, then
+  **Related**.
+- **Diagrams** are Mermaid, with short labels, so they read on a phone.
+- **Screenshots** show sample data only, never a real or test organisation.
+
 Preview locally:
 
 ```bash

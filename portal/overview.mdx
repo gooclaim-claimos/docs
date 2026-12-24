@@ -7,46 +7,67 @@ Portal is where your administrators run your organisation on Gooclaim OS.
 
 ## Signing in
 
-- **Invitation.** You join from an email invitation. The link is valid for 7 days. You set
-  a password and, the first time you sign in, turn on two-step verification.
-- **Password.** At least 12 characters, with an uppercase letter, a number and a symbol.
-  **Forgot password?** on the sign-in page emails a reset link that works for 15 minutes.
-  Resetting your password signs you out everywhere else.
-- **Two-step verification.** Scan the QR code with an authenticator app and enter the
-  6-digit code. Save the recovery codes you are shown: each works once, if you lose your
-  phone.
-- **Company sign-in.** If your organisation has switched on single sign-on, you sign in with
-  your Microsoft or Google work account instead. See
-  [Team and access](/portal/team-and-access#single-sign-on).
+```mermaid actions={false}
+flowchart TD
+    A[Email invitation] --> B[Set a password]
+    B --> C[Turn on two-step verification]
+    C --> D[Portal]
+```
+
+- **Invitation.** Open the link in your invitation email. An expired invitation can be sent
+  again by your administrator.
+- **Password.** Portal shows what a password needs as you type. **Forgot password?** emails
+  you a reset link.
+- **Two-step verification.** Scan the QR code with an authenticator app and enter the 6-digit
+  code. Keep your recovery codes somewhere safe: each works once, if you lose your phone.
+- **Company sign-in.** If your organisation uses single sign-on, sign in with your Microsoft
+  or Google work account.
 
 ## Finding your way around
 
 | Section | What is in it |
 |---------|---------------|
-| **Dashboard** | The last 30 days at a glance, items that need attention, and your go-live status |
-| **Data & Connectors** | How your claims and member data reach Gooclaim OS |
-| **Interaction channels** | WhatsApp and Email for members, and alerts for your team |
+| **Dashboard** | The last 30 days, what needs attention, and your go-live status |
+| **Tickets** | What needs a person on your team |
+| **Data & Connectors** | How your claims and members reach Gooclaim OS, and your knowledge library |
+| **Interaction channels** | WhatsApp, email and phone calls, and tests of each |
 | **Templates** | The approved wording members receive |
 | **Performance** | Requests handled, and how document requests are going |
 | **Usage** | Member conversations, Orion use and your AI limit |
-| **Compliance** | Complaints, erasure requests, consent records, the IRDAI turnaround report and blocked members |
-| **Audit log** | Every automated decision, searchable and exportable |
-| **Organisation** | Members and roles, your organisation's settings, alerts and security |
-| **Help & support** | How to reach Gooclaim support |
+| **Compliance** | Complaints, erasure requests, consent, the IRDAI turnaround report and blocked members |
+| **Audit log** | Recorded decisions and actions, searchable and exportable |
+| **Settings** | Your organisation, people, limits, alerts, webhooks and security |
+| **Help & support** | How to reach us |
 
 Search Portal with **⌘K**. The bell opens your notifications.
 
 ## Roles and permissions
 
 Each person has one or more roles, and a role is a set of permissions. Portal shows each
-person only the sections and buttons their permissions allow. If someone opens a page they
-cannot use, Portal tells them which permission they need and offers **Ask for access**.
+person only what their permissions allow. If someone opens a page they cannot use, Portal
+names the permission it needs.
 
-Built-in roles include Tenant Admin, Claims Head, Team Lead, Claims Processor, Medical
-Officer, QA Auditor, Fraud Analyst, Grievance Officer, DPO / Compliance, Integration Admin
-and Viewer. Your administrator can also create custom roles.
+| Role | For |
+|------|-----|
+| **Tenant Admin** | Running Gooclaim OS for your organisation |
+| **DPO / Compliance** | Data protection and compliance; no claim work |
+| **Integration Admin** | Connecting your systems and channels; sees no medical data |
+| **Viewer** | Management and reporting |
+| **Claims Head**, **Team Lead**, **Claims Processor**, **Medical Officer** | Claims work, mostly in Orion |
+| **QA Auditor**, **Fraud Analyst**, **Grievance Officer** | Quality, investigation and complaints |
 
-<Note>
-  For sensitive changes, Portal asks you to confirm it is you with a fresh two-step code if
-  your last one is more than 15 minutes old.
-</Note>
+A hospital has its own desk roles: see [For hospitals](/hospitals#roles-for-a-hospital). Your
+administrator can also create custom roles.
+
+<Note>For sensitive changes, Portal may ask for a fresh two-step code.</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Team and access" icon="users" href="/portal/team-and-access">
+    Invite people and give them roles.
+  </Card>
+  <Card title="Settings and your account" icon="gear" href="/portal/organisation">
+    Your organisation, alerts and your own account.
+  </Card>
+</CardGroup>

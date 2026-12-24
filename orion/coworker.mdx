@@ -1,69 +1,79 @@
 ---
 title: "Working with Orion"
-description: "The next safe step, asking Orion about a claim, prepared actions, what Orion holds back, and your monthly share."
+description: "The next step, asking Orion, prepared actions, and your monthly allowance."
 ---
 
-On every claim, Orion sits in the panel on the right.
+On every claim, Orion sits in the panel on the right. You can also start a **New chat** from the menu.
 
-## The next safe step
+## The next step
 
-Orion opens by saying what is holding the claim, then suggests what it would do next, with
-the reason and numbered evidence you can click through to. Depending on the claim, that
-might be:
+Orion says what is holding the claim and suggests what to do, with the reason and evidence you can
+click through to. For example:
 
-- escalate it to a senior, because the IRDAI deadline has passed;
+- escalate it, because the deadline has passed;
 - hand it to someone, because nobody holds it;
-- review a document the member just sent;
+- review a document that just arrived;
 - ask the member again for documents still owed.
 
-Press **Yes** to do it, **Someone else** to choose another person, **Not now** (already done,
-not right for this claim, or later), or **Why?** to ask. Orion never suggests approving,
-rejecting or paying.
+Press **Yes**, **Someone else**, **Not now** or **Why?**.
 
 ## Asking Orion
 
-Ask about the claim in plain words — "Summarise this claim", "Which documents are still
-needed?", "Why was it rejected?". Orion reads the claim's record, its documents list, the
-clock, complaints and the member's recent messages, and can search your organisation's
-knowledge library.
+Ask in plain words, in the language you prefer: "Summarise this claim", "Which documents are still
+needed?", "Why was it rejected?".
 
-- Every answer lists its **sources**. A passage from your library opens at the page, with
-  the quoted words boxed.
-- Nothing is sent to a member from the chat.
-- Orion does not read the contents of files members upload.
-- The chat starts fresh each time you open a claim.
+```mermaid actions={false}
+flowchart TD
+    A[Your question] --> B[Orion reads the claim and your library]
+    B --> C[The answer is checked]
+    C -- Verified --> D[Answer with its sources]
+    C -- Not verified --> E[Held back, and you are told]
+```
 
-You can mark an answer **Helpful**, **Incorrect**, **Citation issue**, or give a
-**Correction**.
-
-## What Orion holds back
-
-Before you see an answer, it is checked. An answer is held back if it would show an identity
-number in full, name a different claim, state an amount or date that is not on the record,
-quote words a document does not contain, lean towards a claim decision, or mislead. You see
-that it was held, and can ask again.
+- Every answer lists its **sources**. A passage from your library opens at the page.
+- Nothing is sent to a member until you press **Yes** on a card.
+- Mark an answer **Helpful** or **Incorrect**, or give a **Correction**.
 
 ## Prepared actions
 
-When an answer leads to an action, Orion prepares it as a card — hand over, escalate, or ask
-the member. A card changes nothing until you press **Yes**; it is checked again when you
-press, pressing twice does it once, and every action is recorded. Cards expire after 8
-hours.
+Orion prepares an action as a card. Nothing happens until you press **Yes**, and every action is
+recorded. The main ones:
 
-You can also open **Claim actions** yourself:
+| Action | What it does |
+|--------|--------------|
+| **Ask the member again** | Sends your approved reminder with the documents still owed. You see it first |
+| **Ask for documents** | Sends your approved message with a secure upload link. You can change which documents first |
+| **Hand to someone else** | Gives the claim to a colleague |
+| **Escalate to a senior** | Passes it up, with a short reason |
+| **Follow-up** | Reminds you to come back to the claim |
+| **Note** | Adds a note to the claim's history |
+| **Mark in progress**, **Waiting docs** or **Complete** | Updates the work. Completed work cannot be reopened |
 
-- **Ask the member again** — shows exactly what the member will get (your approved
-  reminder in their language, the documents still owed and a secure upload link) before you
-  send it.
-- **Hand to someone else** — Orion suggests the person on your team with the fewest open
-  claims.
-- **Escalate to a senior** — with a short reason the person reads.
-- **Mark in progress**, **Waiting docs** or **Complete**. After completing, record the final
-  outcome your team decided. Completed work cannot be reopened.
+On a cashless claim the hospital sends the documents, so the member is not asked.
 
-## Your monthly share
+## Your monthly allowance
 
-Your administrator can give each person a share of your organisation's monthly AI limit. The
-ring beside the question box shows how much of yours you have used. You are told at 75%; at
-100%, asking Orion pauses until the 1st of next month. Your administrator can change your
-share in Portal.
+Each person needs an **Orion seat**, which your administrator gives. A seat has its own monthly
+allowance.
+
+```mermaid actions={false}
+flowchart TD
+    A[Your own allowance] -- Used up --> B[Your organisation's shared pool]
+    B -- Used up, or your limit is reached --> C[Orion pauses for you]
+    C -- 1st of next month --> A
+```
+
+The ring beside the question box shows how much of your own allowance is used. Your administrator can
+limit how much of the shared pool each person uses. Orion also starts again if the pool is topped up or
+your limit is raised.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="The claim room" icon="folder" href="/orion/claim-room">
+    What Orion shows on a claim.
+  </Card>
+  <Card title="Data Sources" icon="book-open" href="/portal/data-sources">
+    The library Orion searches.
+  </Card>
+</CardGroup>

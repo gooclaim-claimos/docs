@@ -1,142 +1,149 @@
 ---
 title: "Files and SFTP"
-description: "Sending member, claim, claim-document and deduction files: SFTP folders, pickup rules, file format, validation and the fields each file needs."
+description: "Sending member and claim files: file types, SFTP folders, formats, rules and the fields each file needs."
 ---
 
-Send three kinds of file — **members**, **claims** and **claim documents** — and, if your
-system records them, a fourth: **claim deductions**. Send them by SFTP, or upload them in
-Portal under **Data & Connectors → Connectors → Batch Dump**.
+Send files by SFTP, or upload them in Portal under **Data & Connectors → Connectors → Batch Dump**.
+
+```mermaid actions={false}
+flowchart TD
+    A[Your file] --> B[Read with your field mapping]
+    B -- Row fits --> C[Stored]
+    B -- Row does not fit --> D[Set aside, with the reason]
+    C --> E[Result shown in Portal]
+    D --> E
+```
+
+## File types
+
+| File | Folder | Required | One row is |
+|------|--------|----------|------------|
+| **Members** | `members` | Yes | A member or patient |
+| **Claims** | `claims` | Yes | A claim or case |
+| **Claim documents** | `claim_documents` | Yes for a TPA or an insurer | A document a claim needs |
+| **Claim deductions** | `claim_deductions` | No | A deduction |
+| **Claim enhancements** | `claim_enhancements` | No | A request for more than was pre-authorised |
+| **Claim payments** | `claim_payments` | No | A payment |
+| **Claim bill lines** | `claim_bill_lines` | No | A line of the hospital's bill |
+| **Claim queries** | `claim_queries` | No | A query the payer raised |
 
 ## On your SFTP server
 
-Gooclaim OS looks in these folders under the base path you give us:
+Make a folder for each file type you send, under the base path you give us:
 
 ```text
 {base path}/
 ├── members/
 ├── claims/
 ├── claim_documents/
-└── claim_deductions/     (optional)
+└── …
 ```
 
-- **Every hour**, Gooclaim OS checks each folder for files.
-- It takes every file directly in the folder (not in subfolders), whatever its name, **if the
-  file was modified in the last 2 hours**. A file copied with an old preserved timestamp is
-  not picked up.
-- Files whose name starts with a dot are skipped. Upload as `.name.csv` and rename when the
-  upload is complete, so a half-written file is never read.
-- Gooclaim OS only reads: your files are never moved, changed or deleted.
-- Before the first read you approve your server's identity in Portal — see
-  [server identity](#server-identity).
+- **When files are collected** is agreed with you: every few hours, on chosen days and times, once a
+  month, or only when asked. Ask your Gooclaim contact to change it.
+- Every new file directly in the folder is read, whatever its name. Files more than a year old are
+  not.
+- Files whose name starts with a dot are skipped. Upload as `.name.csv` and rename it when it is
+  complete, so a half-written file is never read.
+- Your files are never moved, changed or deleted.
+
+### Server identity
+
+Before anything is read, your administrator checks your server's fingerprint in Portal and approves
+it. If it ever changes, reading stops until the new one is approved. Gooclaim OS can sign in with an
+SSH key or a password. Your server must be reachable on the public internet.
 
 ## File format
 
 | | By SFTP | Uploaded in Portal |
 |---|---|---|
-| Formats | CSV | CSV or Excel (`.xlsx`) |
-| Encoding | UTF-8 (a byte-order mark is fine) | — |
-| Header row | Required | Required |
-| Limit | 20,000 rows per file | 20,000 rows, 25 MB |
+| **Format** | CSV, UTF-8 | CSV or Excel (`.xlsx`) |
+| **Header row** | Required | Required |
+| **Limit** | 20,000 rows, 25 MB | 20,000 rows, 25 MB |
 
-For Excel files: only the first sheet is read (another sheet with data rejects the file),
-merged cells are refused, and very long numbers shown in scientific notation are excluded
-from the row.
+In Excel, use one sheet and no merged cells, and store long numbers as text.
 
 ## What happens to a file
 
-- **The same file twice is processed once.** A file is recognised by its exact contents; if
-  the contents change, it is processed again.
-- **An older record never overwrites a newer one.** Each row carries the time it was last
-  changed on your side; a row no newer than what is stored is skipped.
-- **A bad row does not stop the file.** It is set aside with its row number, the field and
-  the reason (never the value), and the other rows go in.
-- **A whole file is rejected** if it is not valid UTF-8, has no header row, is over the row
-  limit, or has no active field mapping yet. Portal shows why.
-- Members whose cover ended more than 90 days ago are not stored.
-
-Portal shows each file's result: Synced, Mapped nothing to store, Rejected, Store failed or
-Processing failed.
+- **The same file twice changes nothing.**
+- **An older row never overwrites a newer one.** Each row carries the time it last changed on your
+  side.
+- **A bad row does not stop the file.** It is set aside with its row number and the reason.
+- **A whole file is refused** if it has no header row, is over the limit, or has no active mapping.
+- **Empty cells** follow the rule in your mapping. If a file would remove many stored values, Portal
+  [asks you first](/portal/data-connections#when-a-file-has-many-empty-cells).
+- Members whose cover ended more than 90 days ago are not stored, unless they have an open claim.
 
 ## Members file
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Member ID | Yes | Your member identifier |
-| Relationship | Yes | self, spouse, child, parent, common, other or injured |
+| Member ID | Yes | Your own identifier |
 | Name | Yes | |
 | Last changed | Yes | When this row last changed on your side |
+| Relationship | Yes for a TPA or an insurer | self, spouse, child, parent, common, other or injured |
+| Registered mobile and email | No | How a member is recognised. Without them, members cannot be answered |
 | Primary member ID | No | The policyholder, for family members |
-| Status | No | active (default), cancelled, draft or entered-in-error |
-| Date of birth | No | Used only to check identity |
-| Cover start and end dates | No | |
+| Date of birth | No | |
+| Cover status, start and end | No | |
 | Policy number, employee ID, group code, TPA ID, ABHA | No | |
-| Registered mobile and email | No | How the member is recognised on WhatsApp and Email |
+| Insurer, product, plan and sum insured | No | |
+| Preferred language | No | English, Hindi or Hinglish |
 
 ## Claims file
 
 | Field | Required | Notes |
 |-------|----------|-------|
 | Claim number | Yes | |
-| Status | Yes | APPROVED, REJECTED, PENDING, UNDER_REVIEW or NOT_FOUND |
-| Received time | Yes | When the claim reached you — this starts the IRDAI turnaround clock |
+| Status | Yes | See [claim statuses](/integration/claims-api#claim-statuses) |
+| Received time | Yes | When the claim reached the payer. Deadlines are counted from it |
 | Last changed | Yes | |
-| Member ID | No | Links the claim to the member |
-| Claim type | No | CASHLESS_PREAUTH, CASHLESS_DISCHARGE or REIMBURSEMENT |
-| Hospital | No | |
-| Admission and discharge dates | No | |
-| Decided time | No | |
-| Rejection reason and query reason | No | A code and/or text |
-| Amounts claimed and approved | No | In rupees or paise; never negative |
-| Amount paid, date paid, payment reference | No | The reference is the UTR or cheque number. No date paid means not paid. |
-| Pre-authorisation reference, approved amount, valid-until date | No | |
+| Member ID | No | Links the claim to the member. Without it, the member cannot be answered about it |
 
-## Claim documents file
+The other fields are the same as in
+[your claims API](/integration/claims-api#what-the-answer-must-contain), except documents and
+deductions, which have files of their own.
 
-One row per document a claim needs.
+**For a hospital,** `APPROVED` is the payer's final approval. While only the pre-authorisation is
+approved, send `UNDER_REVIEW`.
 
-| Field | Required | Notes |
-|-------|----------|-------|
-| Claim number | Yes | |
-| Document type | Yes | See below |
-| State | Yes | REQUIRED, RECEIVED, VERIFIED or REJECTED |
-| Last changed | Yes | |
-| Your document reference | No | |
-| Received time | No | |
-| Rejection note | No | Up to 2,000 characters |
+## The other claim files
 
-## Claim deductions file
+Every row also needs the **claim number** and when it was **last changed**.
 
-Why a claim was paid less than claimed. One row per deduction. Optional: send it if your
-system records deductions.
+| File | Also required | Optional |
+|------|---------------|----------|
+| **Claim documents** | Document type; state: `REQUIRED`, `RECEIVED`, `VERIFIED` or `REJECTED` | Your reference, received time, rejection note |
+| **Claim deductions** | Reason code | Your wording, amount, bill line number |
+| **Claim enhancements** | When it was requested | Reference, amounts, decision time |
+| **Claim payments** | Amount, date paid, and who was paid (not needed from a hospital) | Payment reference, method, tax deducted |
+| **Claim bill lines** | Line number, bill group and amount | |
+| **Claim queries** | When it was raised | What was asked, when it is due and when it was answered |
 
-| Field | Required | Notes |
-|-------|----------|-------|
-| Claim number | Yes | The claim must already be in a claims file |
-| Reason code | Yes | Your own code, e.g. `ROOM_RENT_CAP` |
-| Reason wording | No | Shown to the member exactly as you wrote it |
-| Amount | No | In rupees or paise; never negative |
-| Last changed | Yes | |
+<Warning>
+  For deductions, enhancements, payments, bill lines and queries, send **every line of a claim together,
+  in one file**. They replace the earlier lines of that claim.
+</Warning>
 
-- A claim's rows **replace** its earlier deductions as a whole: send every deduction for a
-  claim together, in one file. A deduction you drop is no longer shown.
-- If no deductions were ever sent for a claim, a member who asks why they were paid less is
-  told a person will check — never a reason Gooclaim OS made up.
+A member sees your deduction wording exactly as you wrote it.
 
 ### Document types
 
 claim_form, discharge_summary, death_summary, final_bill, interim_bill, estimate_bill,
 payment_receipt, prescription, investigation_report, lab_report, radiology_report,
-medical_certificate, referral_letter, preauth_approval_letter, implant_invoice, fir_copy,
-medico_legal_certificate, declaration_form, id_proof, address_proof, pan_card,
-cancelled_cheque, policy_copy, death_certificate.
+medical_certificate, referral_letter, preauth_request_form, preauth_approval_letter,
+implant_invoice, fir_copy, medico_legal_certificate, declaration_form, id_proof, address_proof,
+pan_card, cancelled_cheque, policy_copy, insurance_card, death_certificate.
 
-Case and separators do not matter. Any other name is kept as your own document type.
+Capitals and separators do not matter. Any other name is kept as your own document type.
 
-## Server identity
+## Related
 
-Before anything is read from — or written to — your SFTP server, your administrator checks
-its fingerprint in Portal (in the `SHA256:…` form `ssh-keygen -lf` shows) and approves it.
-If the server's key ever changes, Gooclaim OS stops until the new identity is approved.
-
-Gooclaim OS can sign in to your server with an SSH key (Ed25519, ECDSA or RSA, with or
-without a passphrase) or a password.
+<CardGroup cols={2}>
+  <Card title="Data connections" icon="database" href="/portal/data-connections">
+    Upload files and see their results.
+  </Card>
+  <Card title="Documents back to you" icon="file-export" href="/integration/documents">
+    Receive the documents members send.
+  </Card>
+</CardGroup>

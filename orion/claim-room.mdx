@@ -1,55 +1,69 @@
 ---
 title: "The claim room"
-description: "Everything Orion shows on one claim: the IRDAI clock, what is holding it, payment and deductions, documents, the member conversation and history."
+description: "Everything Orion shows on one claim: the deadline, what is holding it, payment, documents, the conversation and history."
 ---
 
-Open a claim from Work Pulse or **Find a claim**.
+Open a claim from **My work**, **Team queue** or **Find a claim**. Your claims system remains the record: Orion
+shows what is on it.
+
+```mermaid actions={false}
+flowchart LR
+    C[One claim] --> O[Overview]
+    C --> D[Documents]
+    C --> V[Conversation]
+    C --> H[History]
+    C --> A[Orion beside you]
+```
 
 ## At the top
 
-- **The IRDAI clock** — days left, or how far past the deadline it is, with the estimated
-  interest running. Hover for the rule it is counted under.
-- **Highlights** — the member, your claims record and when it last changed, the amounts
-  claimed and approved, what was paid and when, how many documents are with you, what the claim is waiting on, the
-  hospital and the policy, and where the claim stands: Submitted, Documents, Review,
-  Decision.
+- **The deadline:** days left, or how far past it the claim is, with the rule it follows.
+- **Highlights:** the member, the amounts, what was paid, the documents, the hospital, the policy
+  and where the claim stands.
 
 ## Overview
 
-- **Holding this claim** — what is in the way, from the sources Orion reads.
-- **Decision** — for a rejected claim, the reason as your record states it.
-- **Payment** — what was paid, when, and the payment reference (UTR or cheque number); the
-  pre-authorisation, if there is one; and each deduction, in your record's own words, with its
-  amount. If less was approved than claimed and your record gives no reason, Orion says so —
-  IRDAI requires the reasons for a deduction to reach the member.
-- **Complaints on this claim** — each complaint's deadline or outcome, and whether the
-  member was told.
-- **Since your last visit** — what changed.
-- **What Orion cannot show** — anything not on your record, not readable just now, not
-  connected, or not visible to you.
-
-Your claims system remains the record. Orion shows what it can verify.
+- **Holding this claim:** what is in the way.
+- **Decision:** for a rejected claim, the reason on your record.
+- **Payment:** what was paid, when, its reference, and each deduction in your record's own words.
+- **Queries on this claim:** what the payer asked, when it was raised, when it is due and whether
+  it was answered.
+- **Hospital's cost:** the expected cost and the bill, when your record has them.
+- **Complaints on this claim:** each one's deadline or outcome.
+- **Since your last visit:** what changed.
+- **What Orion cannot show:** anything missing from your record or not visible to you.
 
 ## Documents
 
-Each document the claim needs, with its status — with you, sent by the member, requested,
-missing or rejected — and the files the member sent through the secure link underneath.
+Each document the claim needs, with its status, and the files received for it.
 
-- Files are scanned before anyone can open them. A held or refused file shows why, and
-  cannot be opened.
-- Orion may point out a mismatch — "sent as one document but reads like another", or "the
-  patient name does not match this claim's member" — and signals worth a look, such as the
-  same file sent on another claim or a PDF edited after it was made. These are signals, not
-  proof: the decision is yours.
-- Files open in a viewer with zoom and rotate. Opening a file is recorded. Downloading needs
-  the claim to be in your own work.
+```mermaid actions={false}
+flowchart TD
+    A[File arrives] --> B[Checked]
+    B -- Accepted --> C[You can open it]
+    B -- Held or refused --> D[Orion shows why]
+```
+
+Orion may point out something worth a look, such as a file that does not seem to be the document it
+was sent as. These are signals, not proof: the decision is yours. On a cashless claim, a document
+only the hospital can send says so.
 
 ## Conversation
 
-The member's conversation, newest first, kept as part of the claim record (identity, card
-and bank numbers are masked), and every message Gooclaim sent automatically, with how each
-conversation ended.
+The member's messages and calls, and every message Gooclaim OS sent, newest first. Identity, card
+and bank numbers are masked.
 
 ## History
 
-A dated timeline. Each line says whose record it came from: yours, Gooclaim's or Orion's.
+A dated timeline. Each line says whose record it came from.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Working with Orion" icon="user-tie" href="/orion/coworker">
+    Ask about the claim and act on it.
+  </Card>
+  <Card title="Requests" icon="file-signature" href="/orion/requests">
+    For hospitals: before there is a claim.
+  </Card>
+</CardGroup>
