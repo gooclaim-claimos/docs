@@ -24,10 +24,10 @@ Member complaints arrive here with their deadline: **14 days** for a claim compl
 
 ```mermaid actions={false}
 flowchart TD
-    A[Member asks] --> B{DPO decides}
-    B -- Reject --> C[Closed with a reason]
-    B -- Approve --> D[A second person erases]
-    D --> E[Member is told]
+    A[Member asks]:::member --> B{DPO decides}:::team
+    B -- Reject --> C[Closed with a reason]:::stop
+    B -- Approve --> D[A second person erases]:::team
+    D --> E[Member is told]:::member
 ```
 
 1. Your DPO opens the request and sees the person's contacts. A contact that may belong to

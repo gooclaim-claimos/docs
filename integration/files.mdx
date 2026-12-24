@@ -7,10 +7,10 @@ Send files by SFTP, or upload them in Portal under **Data & Connectors → Conne
 
 ```mermaid actions={false}
 flowchart TD
-    A[Your file] --> B[Read with your field mapping]
-    B -- Row fits --> C[Stored]
-    B -- Row does not fit --> D[Set aside, with the reason]
-    C --> E[Result shown in Portal]
+    A[Your file] --> B[Read with your field mapping]:::os
+    B -- Row fits --> C[Stored]:::os
+    B -- Row does not fit --> D[Set aside, with the reason]:::stop
+    C --> E[Result shown in Portal]:::team
     D --> E
 ```
 

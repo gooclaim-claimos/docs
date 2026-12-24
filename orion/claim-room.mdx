@@ -8,11 +8,11 @@ shows what is on it.
 
 ```mermaid actions={false}
 flowchart LR
-    C[One claim] --> O[Overview]
+    C[One claim]:::os --> O[Overview]
     C --> D[Documents]
     C --> V[Conversation]
     C --> H[History]
-    C --> A[Orion beside you]
+    C --> A[Orion beside you]:::team
 ```
 
 ## At the top
@@ -39,9 +39,9 @@ Each document the claim needs, with its status, and the files received for it.
 
 ```mermaid actions={false}
 flowchart TD
-    A[File arrives] --> B[Checked]
-    B -- Accepted --> C[You can open it]
-    B -- Held or refused --> D[Orion shows why]
+    A[File arrives] --> B[Checked]:::os
+    B -- Accepted --> C[You can open it]:::team
+    B -- Held or refused --> D[Orion shows why]:::stop
 ```
 
 Orion may point out something worth a look, such as a file that does not seem to be the document it

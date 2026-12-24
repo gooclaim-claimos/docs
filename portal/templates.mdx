@@ -8,10 +8,10 @@ WhatsApp messages and emails to your members use approved templates only. Open *
 ```mermaid actions={false}
 flowchart TD
     A[Wording is approved] --> B{Channel?}
-    B -- Email --> C[Ready to send]
+    B -- Email --> C[Ready to send]:::os
     B -- WhatsApp --> D[Sent to Meta for approval]
     D -- Approved --> C
-    D -- Refused --> E[Reason shown]
+    D -- Refused --> E[Reason shown]:::stop
 ```
 
 ## Registry

@@ -8,13 +8,13 @@ here.
 
 ```mermaid actions={false}
 flowchart TD
-    M[Member] --> W[WhatsApp]
+    M[Member]:::member --> W[WhatsApp]
     M --> E[Email]
     M --> P[Phone]
-    W --> G[Gooclaim OS]
+    W --> G[Gooclaim OS]:::os
     E --> G
     P --> G
-    G --> T[Your team, when a person is needed]
+    G --> T[Your team, when a person is needed]:::team
 ```
 
 ## WhatsApp
@@ -43,7 +43,7 @@ flowchart TD
     A[Enter your address] --> B[Add the DNS records]
     B --> C[Verify]
     C --> D[Forward a copy of your mail]
-    D --> E[Send a test]
+    D --> E[Send a test]:::os
 ```
 
 1. Enter the address members write to and press **Save**.

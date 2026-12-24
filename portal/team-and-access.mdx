@@ -32,9 +32,9 @@ months**.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Start the review] --> B{Keep or remove?}
+    A[Start the review] --> B{Keep or remove?}:::team
     B -- Keep --> C[Access stays]
-    B -- Remove --> D[Suspended and signed out]
+    B -- Remove --> D[Suspended and signed out]:::stop
     C --> E[Complete and download]
     D --> E
 ```
@@ -52,9 +52,9 @@ We have no standing access to your organisation. If our support needs to look, w
 
 ```mermaid actions={false}
 flowchart TD
-    A[We ask for access] --> B{You decide}
-    B -- Refuse --> C[No access]
-    B -- Approve --> D[Read-only, for a set time]
+    A[We ask for access]:::os --> B{You decide}:::team
+    B -- Refuse --> C[No access]:::stop
+    B -- Approve --> D[Read-only, for a set time]:::os
     D --> E[Ends by itself, or when you stop it]
 ```
 

@@ -7,6 +7,19 @@ description: "Gooclaim OS is a Claim OS for health insurance: it answers your me
 answers your members on the channels they use, and puts an AI coworker next to your claims
 team. Every automated step is recorded.
 
+<img
+  className="block dark:hidden rounded-2xl"
+  noZoom
+  src="/images/home-light.webp"
+  alt="Two people from a claims team and a member talking, with the claim's papers on the table between them"
+/>
+<img
+  className="hidden dark:block rounded-2xl"
+  noZoom
+  src="/images/home-dark.webp"
+  alt="Two people from a claims team and a member talking, with the claim's papers on the table between them"
+/>
+
 ## Who it is for
 
 | You are | What Gooclaim OS does for you |
@@ -40,12 +53,15 @@ for your organisation. Messages go out in **English, Hindi or Hinglish**.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Member asks] --> B[Consent and identity]
-    B --> C[Your claim record is read]
-    C --> D[Answer is checked against it]
-    D -- Matches --> E[Member gets the answer]
-    D -- Does not match --> F[A person on your team takes over]
+    A[Member asks]:::member --> B[Consent and identity]:::os
+    B --> C[Your claim record is read]:::os
+    C --> D[Answer is checked against it]:::os
+    D -- Matches --> E[Member gets the answer]:::member
+    D -- Does not match --> F[A person on your team takes over]:::team
 ```
+
+The colours mean the same on every page: **violet** is the member, **blue** is Gooclaim OS, **green** is
+your team, and **amber** needs attention.
 
 ## What you can rely on
 
@@ -63,10 +79,10 @@ flowchart TD
 
 ```mermaid actions={false}
 flowchart TD
-    S[Your claims system and files] --> G[Gooclaim OS]
-    M[Your members] <--> G
-    G --> P[Portal: your administrators]
-    G --> O[Orion: your claims staff]
+    S[Your claims system and files] --> G[Gooclaim OS]:::os
+    M[Your members]:::member <--> G
+    G --> P[Portal: your administrators]:::team
+    G --> O[Orion: your claims staff]:::team
 ```
 
 <CardGroup cols={2}>

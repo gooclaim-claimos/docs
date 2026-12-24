@@ -8,9 +8,9 @@ evidence behind it, and waits for your yes. It never approves, rejects or pays a
 
 ```mermaid actions={false}
 flowchart TD
-    A[Orion reads the claim] --> B[Prepares the next step]
-    B --> C{You decide}
-    C -- Yes --> D[Orion does it and records it]
+    A[Orion reads the claim]:::os --> B[Prepares the next step]:::os
+    B --> C{You decide}:::team
+    C -- Yes --> D[Orion does it and records it]:::os
     C -- Not now --> E[Nothing changes]
 ```
 

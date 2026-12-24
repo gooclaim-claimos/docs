@@ -24,10 +24,10 @@ needed?", "Why was it rejected?".
 
 ```mermaid actions={false}
 flowchart TD
-    A[Your question] --> B[Orion reads the claim and your library]
-    B --> C[The answer is checked]
-    C -- Verified --> D[Answer with its sources]
-    C -- Not verified --> E[Held back, and you are told]
+    A[Your question]:::team --> B[Orion reads the claim and your library]:::os
+    B --> C[The answer is checked]:::os
+    C -- Verified --> D[Answer with its sources]:::team
+    C -- Not verified --> E[Held back, and you are told]:::stop
 ```
 
 - Every answer lists its **sources**. A passage from your library opens at the page.
@@ -58,8 +58,8 @@ allowance.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Your own allowance] -- Used up --> B[Your organisation's shared pool]
-    B -- Used up, or your limit is reached --> C[Orion pauses for you]
+    A[Your own allowance]:::team -- Used up --> B[Your organisation's shared pool]
+    B -- Used up, or your limit is reached --> C[Orion pauses for you]:::stop
     C -- 1st of next month --> A
 ```
 

@@ -14,6 +14,8 @@ The public documentation site for Gooclaim OS, built with [Mintlify](https://min
 - **One pattern:** a sentence on what the page is for, a diagram where it helps, short sections, then
   **Related**.
 - **Diagrams** are Mermaid, with short labels, so they read on a phone.
+  Their look is in `style.css`. Give a box a class for who acts: `:::member`, `:::team`, `:::os`
+  (Gooclaim OS) or `:::stop` (needs attention). No class = the organisation's own step or system.
 - **Screenshots** show sample data only, never a real or test organisation.
 
 Preview locally:

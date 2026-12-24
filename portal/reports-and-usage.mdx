@@ -23,12 +23,12 @@ how many needed a person.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Documents asked for] --> B[Member opens the secure link]
-    B --> C[Confirms who they are]
-    C --> D[Sends the files]
-    D --> E{File accepted?}
-    E -- Yes --> F[With your team]
-    E -- No --> G[Member is asked again]
+    A[Documents asked for]:::os --> B[Member opens the secure link]:::member
+    B --> C[Confirms who they are]:::member
+    C --> D[Sends the files]:::member
+    D --> E{File accepted?}:::os
+    E -- Yes --> F[With your team]:::team
+    E -- No --> G[Member is asked again]:::member
 ```
 
 The funnel shows how many members reached each step, and where the others stopped. Filter by

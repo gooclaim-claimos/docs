@@ -8,10 +8,10 @@ staff in Orion, and can also be placed in a folder on your SFTP server.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Member sends a file] --> B[Checked]
-    B -- Accepted --> C[Visible in Orion]
+    A[Member sends a file]:::member --> B[Checked]:::os
+    B -- Accepted --> C[Visible in Orion]:::team
     C --> D[Placed in your folder]
-    D -- Could not be placed --> E[Tried again]
+    D -- Could not be placed --> E[Tried again]:::os
     E --> D
 ```
 

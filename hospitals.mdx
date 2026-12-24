@@ -7,6 +7,19 @@ Gooclaim OS works for your hospital's own insurance desk. It checks a pre-author
 request before your team sends it, tells your team when the payer raises a query, and warns
 them before a cashless time limit is missed.
 
+<img
+  className="block dark:hidden rounded-2xl"
+  noZoom
+  src="/images/hospitals-light.webp"
+  alt="A hospital's insurance desk receives a paper from a doctor and prepares a checked request for the insurer"
+/>
+<img
+  className="hidden dark:block rounded-2xl"
+  noZoom
+  src="/images/hospitals-dark.webp"
+  alt="A hospital's insurance desk receives a paper from a doctor and prepares a checked request for the insurer"
+/>
+
 <Note>
   Gooclaim OS for hospitals is built and opening with founding pilots.
   [Talk to us](https://www.gooclaim.com/hospitals/connect) and our team will reach out.
@@ -16,11 +29,11 @@ them before a cashless time limit is missed.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Prepare the request in Orion] --> B[Papers are checked]
-    B --> C[Your team sends it on the payer's portal]
+    A[Prepare the request in Orion]:::team --> B[Papers are checked]:::os
+    B --> C[Your team sends it on the payer's portal]:::team
     C --> D[Query or decision arrives in your data]
-    D --> E[Your team is told and acts]
-    E --> F[Discharge and final bill are watched]
+    D --> E[Your team is told and acts]:::team
+    E --> F[Discharge and final bill are watched]:::os
 ```
 
 Your team sends the request on the payer's own portal. Orion does not send it, and the

@@ -15,12 +15,12 @@ and choose **Voice agents**.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Member calls] --> B[Agrees to continue]
-    B --> C[Confirms who they are on a secure page]
-    C --> D[Asks about the claim]
-    D --> E{Can it be answered?}
-    E -- Yes --> F[The AI answers from your records]
-    E -- No --> G[Your team is told]
+    A[Member calls]:::member --> B[Agrees to continue]:::member
+    B --> C[Confirms who they are on a secure page]:::member
+    C --> D[Asks about the claim]:::member
+    D --> E{Can it be answered?}:::os
+    E -- Yes --> F[The AI answers from your records]:::os
+    E -- No --> G[Your team is told]:::team
 ```
 
 - The caller confirms who they are on a page we send to the **email address on your records**.

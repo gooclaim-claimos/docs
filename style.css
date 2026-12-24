@@ -1,0 +1,71 @@
+/* Diagrams in the Gooclaim look. Colours are the Design System's tokens.
+   A box takes a class for WHO acts, the same on every page:
+     :::member  a member            :::team  your team
+     :::os      Gooclaim OS         :::stop  needs attention
+   No class = your organisation's own step or system. */
+:root {
+  --gc-surface: #ffffff; --gc-line: #d6d3d1; --gc-ink: #0c0a09; --gc-muted: #57534e; --gc-bg: #ffffff;
+  --gc-member: #4338ca; --gc-member-soft: #e4e0fd;
+  --gc-team: #047857; --gc-team-soft: #ecfdf5;
+  --gc-os: #1d4ed8; --gc-os-soft: #eef3ff;
+  --gc-stop: #b45309; --gc-stop-soft: #fef3c7;
+}
+:root.dark {
+  --gc-surface: #0f131c; --gc-line: #3a4356; --gc-ink: #f5f5f4; --gc-muted: #a8a29e; --gc-bg: #0b0d12;
+  --gc-member: #a5b4fc; --gc-member-soft: #2a2657;
+  --gc-team: #34d399; --gc-team-soft: #0d261f;
+  --gc-os: #60a5fa; --gc-os-soft: #122036;
+  --gc-stop: #fcd34d; --gc-stop-soft: #2b2512;
+}
+
+svg[id^="mermaid"] { display: block; margin-inline: auto; }
+
+svg[id^="mermaid"] .node rect,
+svg[id^="mermaid"] .node polygon,
+svg[id^="mermaid"] .node path {
+  fill: var(--gc-surface) !important;
+  stroke: var(--gc-line) !important;
+  stroke-width: 1.25px !important;
+  stroke-linejoin: round;
+}
+svg[id^="mermaid"] .node rect { rx: 12px; ry: 12px; }
+svg[id^="mermaid"] .node .nodeLabel,
+svg[id^="mermaid"] .node .nodeLabel p,
+svg[id^="mermaid"] .node text {
+  color: var(--gc-ink) !important;
+  fill: var(--gc-ink) !important;
+  font-weight: 500;
+}
+
+svg[id^="mermaid"] .node.member :is(rect, polygon, path) { fill: var(--gc-member-soft) !important; stroke: var(--gc-member) !important; }
+svg[id^="mermaid"] .node.team :is(rect, polygon, path) { fill: var(--gc-team-soft) !important; stroke: var(--gc-team) !important; }
+svg[id^="mermaid"] .node.os :is(rect, polygon, path) { fill: var(--gc-os-soft) !important; stroke: var(--gc-os) !important; }
+svg[id^="mermaid"] .node.stop :is(rect, polygon, path) { fill: var(--gc-stop-soft) !important; stroke: var(--gc-stop) !important; }
+
+svg[id^="mermaid"] .flowchart-link,
+svg[id^="mermaid"] .edgePath path,
+svg[id^="mermaid"] .messageLine0,
+svg[id^="mermaid"] .messageLine1,
+svg[id^="mermaid"] .actor-line {
+  stroke: var(--gc-muted) !important;
+  stroke-width: 1.5px !important;
+}
+svg[id^="mermaid"] marker path { fill: var(--gc-muted) !important; stroke: var(--gc-muted) !important; }
+svg[id^="mermaid"] .edgeLabel,
+svg[id^="mermaid"] .edgeLabel p,
+svg[id^="mermaid"] .edgeLabel .label,
+svg[id^="mermaid"] .edgeLabel span {
+  background-color: var(--gc-bg) !important;
+  color: var(--gc-muted) !important;
+  border-radius: 6px;
+  font-weight: 500;
+}
+svg[id^="mermaid"] .edgeLabel rect { fill: var(--gc-bg) !important; opacity: 1 !important; }
+
+svg[id^="mermaid"] rect.actor { fill: var(--gc-surface) !important; stroke: var(--gc-line) !important; rx: 12px; ry: 12px; }
+svg[id^="mermaid"] rect.actor[name="G"] { fill: var(--gc-os-soft) !important; stroke: var(--gc-os) !important; }
+svg[id^="mermaid"] text.actor > tspan,
+svg[id^="mermaid"] .messageText,
+svg[id^="mermaid"] .noteText > tspan,
+svg[id^="mermaid"] .noteText { fill: var(--gc-ink) !important; stroke: none !important; }
+svg[id^="mermaid"] rect.note { fill: var(--gc-stop-soft) !important; stroke: var(--gc-stop) !important; rx: 8px; }

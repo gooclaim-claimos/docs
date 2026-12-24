@@ -36,10 +36,10 @@ up at the next read. A removed document leaves at the next full read.
 
 ```mermaid actions={false}
 flowchart TD
-    A[Question] --> B[Your library is searched]
+    A[Question] --> B[Your library is searched]:::os
     B --> C{Is the answer there?}
-    C -- Yes --> D[Answer with the passage]
-    C -- No --> E[Says it was not found]
+    C -- Yes --> D[Answer with the passage]:::os
+    C -- No --> E[Says it was not found]:::stop
 ```
 
 - **Members** are answered from the Members library only.

@@ -8,10 +8,10 @@ holds your knowledge library: see [Data Sources](/portal/data-sources).
 
 ```mermaid actions={false}
 flowchart TD
-    A[Your claims system] --> C[Field mapping]
+    A[Your claims system] --> C[Field mapping]:::os
     B[Your files] --> C
-    C --> D[Gooclaim OS]
-    C -- Does not fit --> E[Stopped and reported]
+    C --> D[Gooclaim OS]:::os
+    C -- Does not fit --> E[Stopped and reported]:::stop
 ```
 
 ## Connect your claims system
@@ -49,8 +49,8 @@ your members or claims, nothing is removed and Portal asks you first.
 ```mermaid actions={false}
 flowchart TD
     A[File has empty cells] --> B{Many values affected?}
-    B -- No --> C[Your rule applies]
-    B -- Yes --> D[Portal asks you]
+    B -- No --> C[Your rule applies]:::os
+    B -- Yes --> D[Portal asks you]:::os
     D -- Keep --> E[Values stay]
     D -- Remove --> F[Values go]
 ```
